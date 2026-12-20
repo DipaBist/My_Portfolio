@@ -1151,7 +1151,7 @@
                         <span class="cursor-about"></span>
                     </div>
                     <p class="about-desc">
-                        I am a passionate <strong style="color:#e8edf5;">BCA student</strong> with a strong drive for
+                        I am a passionate <strong style="color:#e8edf5;">BCA Graduate</strong> with a strong drive for
                         building beautiful, functional digital experiences. I love turning ideas into reality through
                         clean code and modern design.
                     </p>
@@ -1292,7 +1292,7 @@
 <!-- ===== JAVASCRIPT ===== -->
 <script>
     // ===== DATA =====
-    // >>> Replace the `image` paths with your actual image filenames <<<
+
     const projectsData = [{
         id: 1,
         title: 'Scholarship Management System',
@@ -1307,9 +1307,16 @@
         id: 2,
         title: 'Note Taking Application',
         tech: ['React', 'Node.js', 'MongoDB'],
-        shortDesc: 'A sleek note-taking app with real-time sync and rich text editing.',
-        longDesc: 'A modern note-taking solution with a clean interface. Users can create, edit, and delete notes. Features include rich text formatting, tags for organization, and real-time cloud sync. The app is fully responsive and works offline with service workers.',
-        features: ['Rich text editing', 'Tag system', 'Real-time sync', 'Offline support'],
+        shortDesc: 'A simple note-taking application to create, edit, delete, and manage notes with dates.',
+        longDesc: 'A web-based note-taking application with a clean and user-friendly interface. Users can create notes with titles and content, view saved notes, edit existing notes, and delete notes. Each note includes creation and update dates for easy tracking.',
+        features: [
+            'Create new notes',
+            'View saved notes',
+            'Edit existing notes',
+            'Delete notes',
+            'Display note creation and update dates',
+            'MongoDB database storage'
+        ],
         icon: 'fa-sticky-note',
         color: '#8b5cf6',
         image: 'images/notetaking.png'
@@ -1328,8 +1335,8 @@
         title: 'Restaurant Management System',
         tech: ['Django', 'PostgreSQL', 'Tailwind'],
         shortDesc: 'A comprehensive system for managing restaurant orders, tables, and staff.',
-        longDesc: 'This system helps restaurants manage their daily operations. It includes table reservation, order management, menu customization, staff scheduling, and sales reporting. Built with Django and PostgreSQL, it provides a robust admin panel for restaurant owners.',
-        features: ['Table reservation', 'Order management', 'Staff scheduling', 'Sales reports'],
+        longDesc: 'This system helps restaurants manage their daily operations. It includes table reservation, order management, menu customization, and sales reporting. Built with Django and PostgreSQL, it provides a robust admin panel for restaurant owners.',
+        features: ['Table reservation', 'Order management', 'Sales reports'],
         icon: 'fa-utensils',
         color: '#f59e0b',
         image: 'images/rms.png'
@@ -1338,7 +1345,7 @@
         title: 'QuickMart',
         tech: ['Laravel', 'MySQL', 'JavaScript', 'Bootstrap'],
         shortDesc: 'A Web and Mobile all in one shopping app with real-time inventory and order tracking.',
-        longDesc: 'QuickMart is a multi-vendor quick-commerce platform that enables fast online shopping, real-time order tracking, secure payments, and efficient doorstep delivery and with special features for vendors to manage bidding on ordered products with deliver persons. It is built with Laravel for the backend, MySQL for the database, and Bootstrap for responsive design. The app supports multiple vendors, allowing them to manage their products and orders seamlessly.',
+        longDesc: 'QuickMart is a multi-vendor, all-in-one e-commerce and quick-commerce platform available as both a web application and an Android mobile application. It provides a convenient shopping experience across various product categories, allowing customers to browse products from multiple stores, place orders, make secure payments, and track deliveries in real time. The web application is built using Laravel, MySQL, and Bootstrap, while the Android mobile application is developed using Java in Android Studio for customer interactions and connects to the Laravel backend through REST APIs. The platform enables vendors to manage their products, inventory, and orders efficiently. It also features a delivery-person bidding system that allows stores to select delivery personnel for customer orders.',
         features: ['Product browsing', 'Cart & checkout', 'Order tracking', 'Push notifications', 'Online payments', 'Multi-vendor support'],
         icon: 'fa-shopping-cart',
         color: '#10b981',
@@ -1424,7 +1431,7 @@
     });
 
     // ===== TYPING EFFECTS =====
-    const bannerPhrases = ['Dipa Bist', 'a BCA Student', 'a Web Developer', 'an App Developer'];
+    const bannerPhrases = ['Dipa Bist', 'a BCA Graduate', 'a Web Developer', 'an App Developer'];
     let bannerIndex = 0;
     let bannerCharIndex = 0;
     let isBannerDeleting = false;
@@ -1457,7 +1464,7 @@
 
     const aboutPhrases = [
         "It's me Dipa Bist",
-        'I am a BCA Student',
+        'I am a BCA Graduate',
         'I am a Web Developer',
         'I am an App Developer'
     ];
