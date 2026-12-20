@@ -594,6 +594,12 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.06);
         }
 
         .project-card .project-img .img-placeholder {
@@ -744,7 +750,7 @@
 
         .modal .modal-img {
             width: 100%;
-            height: 240px;
+            height: 300px;
             border-radius: 20px;
             overflow: hidden;
             background: linear-gradient(135deg, #1e293b, #0f172a);
@@ -761,6 +767,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
         }
 
         .modal .modal-img .img-placeholder {
@@ -1038,7 +1045,7 @@
                 padding: 1.6rem;
             }
             .modal .modal-img {
-                height: 160px;
+                height: 180px;
             }
             .container {
                 padding: 0 1.2rem;
@@ -1102,9 +1109,6 @@
         <div class="floating-shape shape-2"></div>
 
         <div class="banner-content">
-            <!-- <div class="banner-badge">
-                <i class="fas fa-code"></i> 
-            </div> -->
             <h1>
                 Welcome to 
                 <span class="highlight">My Profile</span>
@@ -1172,16 +1176,7 @@
                     <div class="ring"></div>
                     <div class="ring ring-2"></div>
                     <div class="img-wrapper">
-                       
-                        <img
-                        src="me.jpg"
-                        alt="Dipa Bist"
-                        />
-                        <!-- Fallback if image fails -->
-                        <!-- <div class="placeholder-avatar">
-                            <i class="fas fa-user-circle"></i>
-                            <span>Dipa Bist</span>
-                        </div> -->
+                        <img src="me.jpg" alt="Dipa Bist" />
                     </div>
                 </div>
             </div>
@@ -1257,7 +1252,6 @@
                 </div>
 
                 <div class="contact-map">
-                    <!-- Static map of Dhangadhi, Nepal -->
                     <iframe
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d222398.0323837798!2d80.3808920966527!3d28.692971769018017!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39a1b5f80e7d5a7f%3A0x7a8d0f8b2e6f4d5a!2sDhangadhi%2C%20Nepal!5e0!3m2!1sen!2sus!4v1710000000000"
                     loading="lazy"
@@ -1279,7 +1273,7 @@
             <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
             <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
         </div>
-        <p>&copy; 2026 Dipa Bist. Crafted with <i class="fas fa-heart" style="color:#4f46e5;"></i> and TypeScript.</p>
+        <p>&copy; 2026 Dipa Bist. <i class="fas fa-heart" style="color:#4f46e5;"></i></p>
     </div>
 </footer>
 
@@ -1287,9 +1281,7 @@
 <div class="modal-overlay" id="modalOverlay">
     <div class="modal" id="modalContent">
         <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
-        <div class="modal-img" id="modalImage">
-            <!-- dynamic -->
-        </div>
+        <div class="modal-img" id="modalImage"></div>
         <h2 id="modalTitle">Project Title</h2>
         <div class="modal-tech" id="modalTech"></div>
         <div class="modal-desc" id="modalDesc"></div>
@@ -1300,34 +1292,37 @@
 <!-- ===== JAVASCRIPT ===== -->
 <script>
     // ===== DATA =====
+    // >>> Replace the `image` paths with your actual image filenames <<<
     const projectsData = [{
         id: 1,
         title: 'Scholarship Management System',
-        tech: ['Laravel', 'Node.js', 'MySQL', 'Express'],
+        tech: ['Laravel', 'MySQL', 'JavaScript', 'Bootstrap'],
         shortDesc: 'A full-stack platform to manage scholarships, applications, and awards.',
         longDesc: 'This system streamlines the scholarship process for universities. It includes student registration, application submission, automated eligibility checks, and an admin dashboard for reviewing and awarding scholarships. Built with a secure JWT authentication and real-time notifications.',
         features: ['Student & Admin roles', 'Application tracking', 'Automated eligibility', 'Email notifications'],
         icon: 'fa-graduation-cap',
-        color: '#4f46e5'
+        color: '#4f46e5',
+        image: 'images/scholarship.jpg'
     }, {
         id: 2,
         title: 'Note Taking Application',
-        tech: ['React', 'node.js', 'mongoDB'],
+        tech: ['React', 'Node.js', 'MongoDB'],
         shortDesc: 'A sleek note-taking app with real-time sync and rich text editing.',
-        longDesc: 'A modern note-taking solution with a clean interface. Users can create, edit, and delete notes. Features include rich text formatting, tags for organization, and real-time cloud sync using Firebase. The app is fully responsive and works offline with service workers.',
+        longDesc: 'A modern note-taking solution with a clean interface. Users can create, edit, and delete notes. Features include rich text formatting, tags for organization, and real-time cloud sync. The app is fully responsive and works offline with service workers.',
         features: ['Rich text editing', 'Tag system', 'Real-time sync', 'Offline support'],
         icon: 'fa-sticky-note',
-        color: '#8b5cf6'
+        color: '#8b5cf6',
+        image: 'images/notetaking.png'
     }, {
         id: 3,
         title: 'E-Clothing Store',
         tech: ['PHP', 'CSS', 'JavaScript', 'MySQL'],
         shortDesc: 'An e-commerce clothing store with cart, payments, and inventory.',
-       // longDesc: 'A full-featured online store for clothing. It includes a product catalog with categories, a shopping cart, and a secure checkout with Stripe. The inventory is managed via Sanity CMS, and the site is built with Next.js for SEO and performance.',
-       longDesc: 'A full-featured online store for clothing. It includes a product catalog with categories, a shopping cart, and a checkout and inventory management system.',
-        features: ['Product catalog', 'Cart & checkout','Product search'],
+        longDesc: 'A full-featured online store for clothing. It includes a product catalog with categories, a shopping cart, and a checkout and inventory management system.',
+        features: ['Product catalog', 'Cart & checkout', 'Product search'],
         icon: 'fa-tshirt',
-        color: '#ec4899'
+        color: '#ec4899',
+        image: 'images/eclothing.png'
     }, {
         id: 4,
         title: 'Restaurant Management System',
@@ -1336,17 +1331,37 @@
         longDesc: 'This system helps restaurants manage their daily operations. It includes table reservation, order management, menu customization, staff scheduling, and sales reporting. Built with Django and PostgreSQL, it provides a robust admin panel for restaurant owners.',
         features: ['Table reservation', 'Order management', 'Staff scheduling', 'Sales reports'],
         icon: 'fa-utensils',
-        color: '#f59e0b'
+        color: '#f59e0b',
+        image: 'images/rms.png'
     }, {
         id: 5,
         title: 'QuickMart',
-        tech: ['Laravel', 'MySQL','JavaScript', 'Bootstrap'],
+        tech: ['Laravel', 'MySQL', 'JavaScript', 'Bootstrap'],
         shortDesc: 'A Web and Mobile all in one shopping app with real-time inventory and order tracking.',
         longDesc: 'QuickMart is a multi-vendor quick-commerce platform that enables fast online shopping, real-time order tracking, secure payments, and efficient doorstep delivery and with special features for vendors to manage bidding on ordered products with deliver persons. It is built with Laravel for the backend, MySQL for the database, and Bootstrap for responsive design. The app supports multiple vendors, allowing them to manage their products and orders seamlessly.',
-        features: ['Product browsing', 'Cart & checkout', 'Order tracking', 'Push notifications','Online payments','Multi-vendor support'],
+        features: ['Product browsing', 'Cart & checkout', 'Order tracking', 'Push notifications', 'Online payments', 'Multi-vendor support'],
         icon: 'fa-shopping-cart',
-        color: '#10b981'
+        color: '#10b981',
+        image: 'images/quickmart.png'
     }];
+
+    // ===== HELPER: build image or placeholder HTML =====
+    function buildMedia(p, mode) {
+        // mode: 'card' | 'modal'
+        if (p.image) {
+            return `<img src="${p.image}" alt="${p.title}" 
+                onerror="this.onerror=null; this.parentNode.innerHTML=buildPlaceholder('${p.icon}','${p.color}','${p.title}','${mode}')" />`;
+        }
+        return buildPlaceholder(p.icon, p.color, p.title, mode);
+    }
+
+    function buildPlaceholder(icon, color, title, mode) {
+        const size = mode === 'modal' ? '0.9rem' : '0.7rem';
+        return `<div class="img-placeholder" style="color:${color};">
+                    <i class="fas ${icon}"></i>
+                    <span style="font-size:${size};color:#64748b;">${title}</span>
+                </div>`;
+    }
 
     // ===== RENDER PROJECTS =====
     const grid = document.getElementById('projectsGrid');
@@ -1357,10 +1372,7 @@
         card.dataset.index = index;
         card.innerHTML = `
             <div class="project-img">
-                <div class="img-placeholder" style="color:${p.color};">
-                    <i class="fas ${p.icon}"></i>
-                    <span style="font-size:0.7rem;color:#64748b;">${p.title.slice(0, 20)}</span>
-                </div>
+                ${buildMedia(p, 'card')}
             </div>
             <h3>${p.title}</h3>
             <div class="project-tech">
@@ -1388,12 +1400,7 @@
         const p = projectsData[index];
         if (!p) return;
 
-        modalImage.innerHTML = `
-            <div class="img-placeholder" style="color:${p.color};">
-                <i class="fas ${p.icon}"></i>
-                <span style="font-size:0.8rem;color:#64748b;">${p.title}</span>
-            </div>
-        `;
+        modalImage.innerHTML = buildMedia(p, 'modal');
         modalTitle.textContent = p.title;
         modalTech.innerHTML = p.tech.map(t => `<span>${t}</span>`).join('');
         modalDesc.innerHTML = p.longDesc;
@@ -1417,7 +1424,6 @@
     });
 
     // ===== TYPING EFFECTS =====
-    // Banner typed
     const bannerPhrases = ['Dipa Bist', 'a BCA Student', 'a Web Developer', 'an App Developer'];
     let bannerIndex = 0;
     let bannerCharIndex = 0;
@@ -1449,9 +1455,8 @@
         }
     }
 
-    // About typed
     const aboutPhrases = [
-        'It\'s me Dipa Bist',
+        "It's me Dipa Bist",
         'I am a BCA Student',
         'I am a Web Developer',
         'I am an App Developer'
@@ -1486,7 +1491,6 @@
         }
     }
 
-    // Start typing
     setTimeout(() => {
         typeBanner();
         typeAbout();
@@ -1503,7 +1507,6 @@
             '<i class="fas fa-bars"></i>';
     });
 
-    // Close mobile nav on link click
     document.querySelectorAll('.nav-links a').forEach(link => {
         link.addEventListener('click', () => {
             navLinks.classList.remove('open');
